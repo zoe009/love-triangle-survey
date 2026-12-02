@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱情三角理论测试 · 斯滕伯格</title>
+<style>
+/* ===== 全局：清新柔和、简约高级 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #f78ca0;
+  --primary-deep: #f5677e;
+  --purple: #a18cd1;
+  --bg: #fdf6f9;
+  --card: #ffffff;
+  --text: #4a4a4a;
+  --muted: #9a9a9a;
+  --shadow: 0 10px 30px rgba(247,140,160,0.12);
+}
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(180deg, #fdf6f9 0%, #f4f0fb 100%);
+  color: var(--text);
+  line-height: 1.75;
+  min-height: 100vh;
+}
+.container { max-width: 680px; margin: 0 auto; padding: 24px 18px 60px; }
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 32px 24px;
+  margin-bottom: 20px;
+}
+
+/* ===== 首页 ===== */
+.hero { text-align: center; }
+.hero .logo { font-size: 52px; margin-bottom: 10px; }
+.hero h1 {
+  font-size: 26px; margin-bottom: 8px;
+  background: linear-gradient(90deg, var(--primary-deep), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+.hero p { text-align: left; font-size: 15px; margin-bottom: 12px; }
+.hero .tri { display: flex; gap: 10px; margin: 18px 0; }
+.hero .tri > div {
+  flex: 1; padding: 14px 8px; border-radius: 14px; color: #fff; font-size: 13px;
+}
+.hero .tri .i { background: linear-gradient(135deg,#a18cd1,#7b6cf6); }
+.hero .tri .p { background: linear-gradient(135deg,#f78ca0,#f5677e); }
+.hero .tri .c { background: linear-gradient(135deg,#84fab0,#52c69a); }
+.hero .tri strong { display: block; font-size: 15px; margin-bottom: 2px; }
+
+/* ===== 按钮 ===== */
+.btn {
+  display: inline-block; width: 100%; padding: 15px;
+  border: none; border-radius: 14px; font-size: 16px;
+  font-weight: 600; cursor: pointer; transition: all .2s;
+}
+.btn-primary { background: linear-gradient(90deg, var(--primary), var(--primary-deep)); color: #fff; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(245,103,126,0.35); }
+.btn-ghost { background: #f3eef2; color: var(--text); }
+.btn-ghost:hover { background: #ebe4ea; }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* ===== 进度条 ===== */
+.progress-wrap { margin-bottom: 22px; }
+.progress-bar { height: 6px; background: #f0e8ec; border-radius: 3px; overflow: hidden; }
+.progress-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--primary));
+  transition: width .35s ease;
+}
+.progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* ===== 题目 ===== */
+.q-card { animation: fade .35s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.q-dim {
+  display: inline-block; font-size: 11px; color: #fff;
+  padding: 3px 12px; border-radius: 10px; margin-bottom: 14px;
+}
+.q-dim.intimacy { background: #7b6cf6; }
+.q-dim.passion { background: #f5677e; }
+.q-dim.commitment { background: #52c69a; }
+.q-text { font-size: 18px; font-weight: 600; margin-bottom: 22px; line-height: 1.55; }
+
+/* 选项 */
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  display: flex; align-items: center; padding: 14px 16px;
+  border: 2px solid #f0e8ec; border-radius: 14px; cursor: pointer;
+  transition: all .15s; font-size: 15px; background: #fff;
+}
+.opt:hover { border-color: var(--primary); }
+.opt.selected { border-color: var(--primary-deep); background: #fef0f4; }
+.opt .dot {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid #d8c8d0;
+  margin-right: 14px; flex-shrink: 0; position: relative; transition: all .15s;
+}
+.opt.selected .dot { border-color: var(--primary-deep); background: var(--primary-deep); }
+.opt.selected .dot::after {
+  content: ""; position: absolute; width: 8px; height: 8px;
+  background: #fff; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+.opt .sc { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+.nav { display: flex; gap: 10px; margin-top: 24px; }
+.nav .btn { flex: 1; }
+
+/* ===== 结果页 ===== */
+.result-hero { text-align: center; }
+.result-hero .emoji { font-size: 44px; }
+.result-hero .tname { font-size: 26px; color: var(--primary-deep); margin: 6px 0; }
+.result-hero .ten { font-size: 13px; color: var(--muted); }
+.tbadge {
+  display: inline-block; padding: 6px 18px; border-radius: 20px;
+  background: linear-gradient(90deg, var(--purple), var(--primary)); color: #fff;
+  font-size: 13px; font-weight: 600; margin-top: 10px;
+}
+
+/* 柱状图 */
+.bars { margin: 22px 0; }
+.bar-row { margin-bottom: 16px; }
+.bar-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+.bar-track { height: 16px; background: #f0e8ec; border-radius: 8px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 8px; transition: width 1s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; color: #fff; font-size: 11px; font-weight: 600; }
+
+/* 解析 */
+.analysis h3 { font-size: 16px; color: var(--primary-deep); margin: 18px 0 8px; }
+.analysis p { font-size: 14px; margin-bottom: 10px; }
+.analysis .box {
+  background: #fef0f4; border-left: 3px solid var(--primary); padding: 12px 14px;
+  border-radius: 8px; font-size: 13px; margin: 10px 0;
+}
+.analysis .box.green { background: #effbf3; border-left-color: #52c69a; }
+.analysis .box.purple { background: #f1edfb; border-left-color: #7b6cf6; }
+
+/* 调研码 */
+.code-box {
+  width: 100%; min-height: 80px; padding: 12px; border: 2px solid #f0e8ec;
+  border-radius: 12px; font-size: 11px; font-family: Consolas, monospace;
+  resize: vertical; background: #fafafa; color: var(--text); word-break: break-all;
+}
+table.rt { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.rt th, table.rt td { border: 1px solid #f0e8ec; padding: 6px 8px; text-align: center; white-space: nowrap; }
+table.rt th { background: #fef0f4; color: var(--primary-deep); }
+table.rt tr:nth-child(even) td { background: #fafafa; }
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== 首页 ===== -->
+  <section id="page-home" class="card hero">
+    <div class="logo">💘</div>
+    <h1>爱情三角理论测试</h1>
+    <p class="subtitle">Sternberg's Triangular Theory of Love · 心理学课程实践</p>
+    <p>心理学家 Robert Sternberg 提出，爱情由三个核心要素构成。本测试帮助你了解自己在亲密关系中的真实倾向。</p>
+    <div class="tri">
+      <div class="i"><strong>亲密</strong>信任·沟通·理解</div>
+      <div class="p"><strong>激情</strong>心动·浪漫·新鲜感</div>
+      <div class="c"><strong>承诺</strong>责任·专一·未来</div>
+    </div>
+    <p style="color:var(--muted);font-size:13px;">共 20 题（基本信息 5 + 量表 15），约 4 分钟。答案无对错之分，请依真实感受作答。本测试仅用于课程实践，不做专业心理诊断。</p>
+    <button class="btn btn-primary" onclick="startTest()">开始测试</button>
+    <button class="btn btn-ghost" style="margin-top:10px;" onclick="show('page-collect')">📋 组织者汇总入口</button>
+  </section>
+
+  <!-- ===== 答题页 ===== -->
+  <section id="page-quiz" class="hidden">
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-bar"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+        <div class="progress-meta"><span id="progressText">第 1 / 20 题</span><span id="progressCount">已答 0</span></div>
+      </div>
+      <div id="questionBox" class="q-card"></div>
+      <div class="nav">
+        <button class="btn btn-ghost" id="prevBtn" onclick="prev()">上一题</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="next()">下一题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 结果页 ===== -->
+  <section id="page-result" class="hidden">
+    <div class="card">
+      <div class="result-hero">
+        <div class="emoji">💖</div>
+        <div class="tname" id="typeName"></div>
+        <div class="ten" id="typeEn"></div>
+        <div class="tbadge" id="typeBadge"></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="analysis" id="analysis"></div>
+    </div>
+
+    <!-- 调研码 -->
+    <div class="card">
+      <h3 style="font-size:16px;color:var(--primary-deep);margin-bottom:6px;">提交调研码</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">复制下方调研码发给组织者即可完成提交（本页面不会自动上传任何数据）。</p>
+      <textarea id="surveyCode" class="code-box" readonly></textarea>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="copyCode()">一键复制调研码</button>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <button class="btn btn-primary" style="max-width:240px;" onclick="restart()">重新测试</button>
+    </div>
+  </section>
+
+  <!-- ===== 组织者汇总页 ===== -->
+  <section id="page-collect" class="hidden">
+    <div class="card">
+      <h2 style="font-size:20px;color:var(--primary-deep);margin-bottom:6px;">📋 调研结果汇总</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">将参与者发来的调研码粘贴到下方，每行一个，点击「解析」即可批量还原并导出。</p>
+      <textarea id="collectInput" class="code-box" style="min-height:160px;" placeholder="LTT-...
+LTT-...
+（每行一个调研码）"></textarea>
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" style="flex:1;min-width:120px;" onclick="parseCodes()">解析</button>
+        <button class="btn btn-ghost" style="flex:1;min-width:120px;" onclick="exportCSV()">导出 CSV</button>
+        <button class="btn btn-ghost" style="flex:1;min-width:120px;" onclick="exportJSON()">导出 JSON</button>
+      </div>
+      <div id="collectStats" style="margin-top:16px;font-size:13px;color:var(--muted);"></div>
+      <div id="collectTable" style="margin-top:14px;overflow-x:auto;"></div>
+      <button class="btn btn-ghost" style="margin-top:14px;" onclick="show('page-home')">返回首页</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+ * 爱情三角理论测试 —— 纯前端 SPA
+ * 15 题：亲密 / 激情 / 承诺 各 5 题
+ * 李克特 5 级量表，每维度满分 25
+ * ============================================================ */
+
+/* 题库
+ * type:"radio" 为基本信息单选题；缺省为 scale 量表题
+ * key: radio 题答案存储键
+ */
+const QUESTIONS = [
+  /* 一、基本信息 */
+  { type:"radio", section:"基本信息", key:"age", text:"1. 您的年龄段是？",
+    options:[
+      {value:"18岁以下",label:"A. 18岁以下（青春期探索）"},
+      {value:"18-25岁",label:"B. 18-25岁（青年期/大学/初入职场）"},
+      {value:"26-35岁",label:"C. 26-35岁（适婚期/建立家庭）"},
+      {value:"36-50岁",label:"D. 36-50岁（中年期/婚姻稳定或危机期）"},
+      {value:"51-65岁",label:"E. 51-65岁（中老年期）"},
+      {value:"65岁以上",label:"F. 65岁以上（老年期）"}
+    ] },
+  { type:"radio", section:"基本信息", key:"gender", text:"2. 您的性别是？",
+    options:[{value:"男",label:"A. 男"},{value:"女",label:"B. 女"},{value:"其他/不愿透露",label:"C. 其他/不愿透露"}] },
+  { type:"radio", section:"基本信息", key:"status", text:"3. 您目前的感情/婚姻状态是？",
+    options:[
+      {value:"母胎单身",label:"A. 母胎单身（从未谈过恋爱）"},
+      {value:"单身有过恋爱经历",label:"B. 单身，有过恋爱经历"},
+      {value:"恋爱中未婚",label:"C. 恋爱中（未婚）"},
+      {value:"已婚",label:"D. 已婚"},
+      {value:"离异或丧偶",label:"E. 离异或丧偶"}
+    ] },
+  { type:"radio", section:"基本信息", key:"duration", text:"4. 您目前的恋爱/婚姻状态持续了多长时间？",
+    options:[
+      {value:"1年以内",label:"A. 1年以内（热恋/磨合期）"},
+      {value:"1-3年",label:"B. 1-3年"},
+      {value:"3-7年",label:"C. 3-7年（常说的“七年之痒”期）"},
+      {value:"7年以上",label:"D. 7年以上（长期关系）"},
+      {value:"目前无关系",label:"E. 目前无恋爱/婚姻关系"}
+    ] },
+  { type:"radio", section:"基本信息", key:"attitude", text:"5. 您对婚姻的态度更倾向于？",
+    options:[
+      {value:"必须结婚",label:"A. 必须结婚，是人生必经阶段"},
+      {value:"顺其自然",label:"B. 顺其自然，遇到合适的人就结"},
+      {value:"倾向于不婚",label:"C. 倾向于不婚，更享受自由"},
+      {value:"迷茫不确定",label:"D. 目前比较迷茫/不确定"}
+    ] },
+
+  /* 二、亲密 Intimacy（5 题） */
+  { dim:"intimacy", text:"在亲密关系中，我愿意向对方袒露心事与脆弱。" },
+  { dim:"intimacy", text:"我期待和伴侣相互理解、彼此共情。" },
+  { dim:"intimacy", text:"我看重恋爱中的陪伴感与踏实感。" },
+  { dim:"intimacy", text:"我愿意主动分享日常、情绪与生活细节给对方。" },
+  { dim:"intimacy", text:"信任与顺畅沟通是我眼中爱情的核心。" },
+  /* 激情 Passion（5 题） */
+  { dim:"passion", text:"我容易对他人产生心动与好感。" },
+  { dim:"passion", text:"我看重恋爱中的浪漫、新鲜感与仪式感。" },
+  { dim:"passion", text:"初见时的心动感受对我十分重要。" },
+  { dim:"passion", text:"喜欢一个人时，我容易产生强烈的情绪起伏。" },
+  { dim:"passion", text:"缺少心动的关系很难称之为爱情。" },
+  /* 承诺 Commitment（5 题） */
+  { dim:"commitment", text:"恋爱对我意味着专一与责任。" },
+  { dim:"commitment", text:"我会认真考虑感情的未来与长久发展。" },
+  { dim:"commitment", text:"确定关系后，我会自觉约束自己、忠于对方。" },
+  { dim:"commitment", text:"我向往稳定长久、能走向未来的亲密关系。" },
+  { dim:"commitment", text:"我不会随意开启或草率结束一段感情。" }
+];
+
+/* 李克特 5 级 */
+const SCALE = [
+  { v:1, label:"完全不符合" },
+  { v:2, label:"不太符合" },
+  { v:3, label:"一般" },
+  { v:4, label:"比较符合" },
+  { v:5, label:"完全符合" }
+];
+
+const DIM = {
+  intimacy:   { name:"亲密", color:"#7b6cf6" },
+  passion:    { name:"激情", color:"#f5677e" },
+  commitment: { name:"承诺", color:"#52c69a" }
+};
+
+/* 运行状态 */
+let idx = 0;
+let answers = new Array(QUESTIONS.length).fill(0);
+
+function show(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function startTest() { idx = 0; answers.fill(0); show("page-quiz"); renderQ(); }
+
+/* 渲染题目 */
+function renderQ() {
+  const q = QUESTIONS[idx];
+  const box = document.getElementById("questionBox");
+  let optsHtml = "";
+  if (q.type === "radio") {
+    /* 基本信息：单选 */
+    optsHtml = q.options.map(o => {
+      const sel = answers[idx] === o.value ? "selected" : "";
+      return `<div class="opt ${sel}" data-v="${o.value}"><span class="dot"></span><span>${o.label}</span></div>`;
+    }).join("");
+  } else {
+    /* 量表题 */
+    optsHtml = SCALE.map(o => {
+      const sel = answers[idx] === o.v ? "selected" : "";
+      return `<div class="opt ${sel}" data-v="${o.v}"><span class="dot"></span><span>${o.label}</span><span class="sc">${o.v} 分</span></div>`;
+    }).join("");
+  }
+  const tag = q.type === "radio"
+    ? `<span class="q-dim intimacy">${q.section}</span>`
+    : `<span class="q-dim ${q.dim}">${DIM[q.dim].name}维度</span>`;
+  box.innerHTML = `${tag}<div class="q-text">${idx+1}. ${q.text}</div><div class="opts">${optsHtml}</div>`;
+  box.querySelectorAll(".opt").forEach(el => {
+    el.addEventListener("click", () => {
+      answers[idx] = q.type === "radio" ? el.dataset.v : parseInt(el.dataset.v);
+      box.querySelectorAll(".opt").forEach(o => o.classList.remove("selected"));
+      el.classList.add("selected");
+      updateProgress();
+    });
+  });
+  document.getElementById("prevBtn").disabled = idx === 0;
+  document.getElementById("nextBtn").textContent = idx === QUESTIONS.length - 1 ? "提交" : "下一题";
+  updateProgress();
+}
+
+function updateProgress() {
+  document.getElementById("progressFill").style.width = (idx / QUESTIONS.length) * 100 + "%";
+  document.getElementById("progressText").textContent = `第 ${idx+1} / ${QUESTIONS.length} 题`;
+  document.getElementById("progressCount").textContent = `已答 ${answers.filter(a=>a>0).length}`;
+}
+
+function prev() { if (idx > 0) { idx--; renderQ(); } }
+function next() {
+  if (answers[idx] === 0 || answers[idx] === null) { alert("请先选择一个选项～"); return; }
+  if (idx < QUESTIONS.length - 1) { idx++; renderQ(); } else { generateResult(); }
+}
+
+/* 计算三维度得分 */
+function calcScores() {
+  const s = { intimacy:0, passion:0, commitment:0 };
+  QUESTIONS.forEach((q, i) => { s[q.dim] += answers[i]; });
+  return s;
+}
+
+/* 8 种爱情类型（每维度满分 25，阈值 15） */
+function loveType(s) {
+  const has = v => v >= 15;
+  const I = has(s.intimacy), P = has(s.passion), C = has(s.commitment);
+  if (I && P && C) return {
+    name:"完美爱情", en:"Consummate Love",
+    view:"你同时拥有亲密、激情与承诺，这是 Sternberg 理论中最完整的爱情形态——既有深度的心灵契合，又有持续的心动，并坚定地承担彼此的未来。",
+    good:"你具备建立高质量长期关系的能力：懂得沟通、保持浪漫、勇于承诺，三者形成正向循环。",
+    watch:"完美爱情并非一劳永逸。激情会随时间自然衰减，需要刻意经营；避免因「已经很完美」而松懈，定期约会、深度对话、共同目标缺一不可。"
+  };
+  if (I && P && !C) return {
+    name:"浪漫式爱情", en:"Romantic Love",
+    view:"你们兼具亲密与激情，关系热烈而甜蜜，但对未来的承诺尚未明确，感情更多停留在当下的浪漫与共鸣。",
+    good:"你拥有高质量的情感联结与心动体验，善于表达与共情，关系充满温度。",
+    watch:"浪漫很美，但缺少承诺的托底，关系容易在现实冲击下动摇。试着和伴侣坦诚讨论未来规划、责任分担，让感情从「此刻」走向「长久」。"
+  };
+  if (I && !P && C) return {
+    name:"伴侣式爱情", en:"Companionate Love",
+    view:"你们拥有深厚的亲密与承诺，关系稳定踏实，但激情已趋于平淡——这是许多长期关系和成熟婚姻的典型形态。",
+    good:"你善于建立稳定信任的关系，忠诚可靠，能在平淡中给予对方安全感，适合长久共度。",
+    watch:"稳定是珍贵的，但长期缺乏激情可能让关系变得寡淡。不妨定期安排约会、制造小惊喜、重温初见时的心动，为关系注入活力。"
+  };
+  if (!I && P && C) return {
+    name:"愚蠢式爱情", en:"Fatuous Love",
+    view:"你们激情强烈并迅速做出承诺，但彼此的了解还不够深入——关系发展很快，却建立在心动而非真正懂得之上。",
+    good:"你敢爱敢承诺，行动力强，能迅速投入感情并承担责任。",
+    watch:"心动是美好的起点，但长久的关系需要了解作根基。放慢脚步，在深度相处中建立真正的亲密，避免激情退潮后发现彼此并不合适。"
+  };
+  if (I && !P && !C) return {
+    name:"喜欢式爱情", en:"Liking",
+    view:"你们之间有亲密感，相处舒服、无话不谈，但缺少浪漫心动与长期承诺——更像知己或好友。",
+    good:"你善于建立温暖信任的人际联结，能与人深度沟通，具备良好友谊的基础。",
+    watch:"问问自己：这是友情还是爱情？若渴望更多，试着探索彼此的浪漫可能与未来期待；若仅是喜欢，也不必勉强升级，珍惜这份真诚即可。"
+  };
+  if (!I && P && !C) return {
+    name:"迷恋式爱情", en:"Infatuation",
+    view:"你被强烈的激情驱动，心动强烈、情绪起伏大，但彼此了解尚浅，未来也未确定——这是爱情最绚烂却最不稳定的开场。",
+    good:"你感情充沛、敢于投入，能体验到爱情最强烈的心动与浪漫。",
+    watch:"迷恋是爱情的火花，但别让它独自撑起整段关系。给彼此时间，让了解与承诺慢慢生长，否则激情退去后可能只剩空虚。"
+  };
+  if (!I && !P && C) return {
+    name:"空洞式爱情", en:"Empty Love",
+    view:"你们仅靠承诺维系，亲密与激情都已消退——关系名存实亡，更多出于习惯、责任或外部期待。",
+    good:"你重视责任与承诺，愿意承担关系的重量，有较强的忍耐与忠诚。",
+    watch:"若关系已进入空爱状态，需要诚实面对：是重新投入经营、唤醒亲密与激情，还是勇敢放手？沉默的承诺无法替代真实的联结。"
+  };
+  return {
+    name:"无爱", en:"Non-love",
+    view:"三个维度均不显著——你可能并未处于一段有实质联结的关系中，或对感情持观望、淡漠态度。",
+    good:"你保持独立与清醒，不被轻易卷入感情，有空间思考自己真正想要的关系形态。",
+    watch:"了解自己对爱情的真实期待是第一步。若渴望亲密关系，不妨先打开心扉、主动建立联结；若享受单身，也完全可以，重要的是清晰自知。"
+  };
+}
+
+/* 生成结果 */
+function generateResult() {
+  const s = calcScores();
+  const t = loveType(s);
+  document.getElementById("typeName").textContent = t.name;
+  document.getElementById("typeEn").textContent = t.en;
+  document.getElementById("typeBadge").textContent = `亲密 ${s.intimacy} · 激情 ${s.passion} · 承诺 ${s.commitment}`;
+
+  /* 柱状图 */
+  const dims = ["intimacy","passion","commitment"];
+  const max = 25;
+  document.getElementById("bars").innerHTML = dims.map(d => {
+    const v = s[d]; const pct = (v / max) * 100;
+    return `<div class="bar-row"><div class="bar-head"><span>${DIM[d].name}</span><span>${v} / ${max}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%;background:${DIM[d].color};" data-pct="${pct}">${v}</div></div></div>`;
+  }).join("");
+  setTimeout(() => {
+    document.querySelectorAll(".bar-fill").forEach(b => b.style.width = b.dataset.pct + "%");
+  }, 150);
+
+  /* 解析 */
+  document.getElementById("analysis").innerHTML = `
+    <h3>🧠 爱情观解读</h3><p>${t.view}</p>
+    <div class="box green">✨ <strong>你的优势：</strong>${t.good}</div>
+    <div class="box purple">⚠️ <strong>需要注意：</strong>${t.watch}</div>
+    <h3>📊 维度说明</h3>
+    <p><strong>亲密 ${s.intimacy}/25：</strong>情感联结、沟通与理解的程度。</p>
+    <p><strong>激情 ${s.passion}/25：</strong>浪漫吸引、心动与强烈情感冲动。</p>
+    <p><strong>承诺 ${s.commitment}/25：</strong>维持关系的决定与长期投入意愿。</p>
+    <div class="box">💡 <strong>测试心得：</strong>本测试基于 Sternberg 爱情三角理论，可用于课程调查中分析群体爱情观分布。建议结合年龄、情感状态等变量，探讨不同人群在三个维度上的差异。本测试仅用于课程实践，不做专业心理诊断。</div>
+  `;
+  show("page-result");
+  generateSurveyCode();
+}
+
+function restart() { show("page-home"); }
+
+/* ============================================================
+ * 调研码：LTT-<base64> 编码，UTF-8 安全
+ * ============================================================ */
+
+/* UTF-8 安全的 base64 编码 */
+function b64Encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+/* UTF-8 安全的 base64 解码 */
+function b64Decode(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+/* 生成调研码 */
+function generateSurveyCode() {
+  const s = calcScores();
+  const t = loveType(s);
+  const basic = {};
+  QUESTIONS.forEach((q, i) => { if (q.type === "radio") basic[q.key] = answers[i]; });
+  const payload = { t: Date.now(), b: basic, s: [s.intimacy, s.passion, s.commitment], tp: t.name, a: answers.slice() };
+  document.getElementById("surveyCode").value = "LTT-" + b64Encode(JSON.stringify(payload));
+}
+
+/* 复制调研码 */
+function copyCode() {
+  const code = document.getElementById("surveyCode").value;
+  navigator.clipboard.writeText(code).then(() => alert("调研码已复制，粘贴发给组织者即可～"))
+    .catch(() => alert("复制失败，请手动选中复制。"));
+}
+
+/* 解码单个调研码 */
+function decodeCode(code) {
+  code = code.trim();
+  if (!code.startsWith("LTT-")) return null;
+  try { return JSON.parse(b64Decode(code.slice(4))); }
+  catch (e) { return null; }
+}
+
+/* 汇总：解析多个码 */
+let collected = [];
+function parseCodes() {
+  const lines = document.getElementById("collectInput").value.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  collected = [];
+  let failed = 0;
+  lines.forEach(line => { const d = decodeCode(line); if (d) collected.push(d); else failed++; });
+
+  const stats = document.getElementById("collectStats");
+  if (collected.length === 0) {
+    stats.innerHTML = "⚠️ 未解析到有效调研码，请检查格式（应以 LTT- 开头）。";
+    document.getElementById("collectTable").innerHTML = "";
+    return;
+  }
+  const typeCount = {};
+  const ageCount = {};
+  collected.forEach(d => {
+    typeCount[d.tp] = (typeCount[d.tp] || 0) + 1;
+    const g = d.b ? d.b.age : "未知";
+    ageCount[g] = (ageCount[g] || 0) + 1;
+  });
+  const avg = i => (collected.reduce((s, d) => s + d.s[i], 0) / collected.length).toFixed(1);
+  stats.innerHTML = `✅ 成功解析 <strong>${collected.length}</strong> 份${failed ? `，失败 ${failed} 行` : ""}<br>
+    平均亲密：${avg(0)}/25 ｜ 平均激情：${avg(1)}/25 ｜ 平均承诺：${avg(2)}/25<br>
+    类型分布：${Object.entries(typeCount).map(([k,v]) => `${k}×${v}`).join("，")}<br>
+    年龄段分布：${Object.entries(ageCount).map(([k,v]) => `${k}×${v}`).join("，")}`;
+
+  let html = `<table class="rt"><thead><tr><th>#</th><th>年龄段</th><th>性别</th><th>感情状态</th><th>持续时长</th><th>婚姻态度</th><th>亲密</th><th>激情</th><th>承诺</th><th>类型</th></tr></thead><tbody>`;
+  collected.forEach((d, i) => {
+    const b = d.b || {};
+    html += `<tr><td>${i+1}</td><td>${b.age||"-"}</td><td>${b.gender||"-"}</td><td>${b.status||"-"}</td><td>${b.duration||"-"}</td><td>${b.attitude||"-"}</td><td>${d.s[0]}</td><td>${d.s[1]}</td><td>${d.s[2]}</td><td>${d.tp}</td></tr>`;
+  });
+  html += "</tbody></table>";
+  document.getElementById("collectTable").innerHTML = html;
+}
+
+/* 导出 CSV */
+function exportCSV() {
+  if (!collected.length) { alert("请先点击「解析」"); return; }
+  const header = ["序号","年龄段","性别","感情状态","持续时长","婚姻态度","亲密","激情","承诺","爱情类型","原始作答"];
+  const rows = collected.map((d, i) => {
+    const b = d.b || {};
+    return [i+1, b.age||"", b.gender||"", b.status||"", b.duration||"", b.attitude||"", d.s[0], d.s[1], d.s[2], d.tp, d.a.join("|")];
+  });
+  const csv = [header, ...rows].map(r => r.map(c => `"${c}"`).join(",")).join("\n");
+  download("\uFEFF" + csv, "love-triangle-results.csv", "text/csv");
+}
+
+/* 导出 JSON */
+function exportJSON() {
+  if (!collected.length) { alert("请先点击「解析」"); return; }
+  const data = collected.map((d, i) => ({
+    id:i+1, basic:d.b||{}, intimacy:d.s[0], passion:d.s[1], commitment:d.s[2], loveType:d.tp, answers:d.a
+  }));
+  download(JSON.stringify(data, null, 2), "love-triangle-results.json", "application/json");
+}
+
+function download(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
